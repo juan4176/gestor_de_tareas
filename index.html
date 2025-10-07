@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas </title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Lista de Tareas </h1>
+            <p>Organiza tus tareas con fechas límite</p>
+        </header>
+
+        <div class="task-form">
+            <h2>Agregar Nueva Tarea</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskText">Descripción de la tarea:</label>
+                    <input type="text" id="taskText" placeholder="Escribe tu tarea aquí..." required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDate">Fecha límite (opcional):</label>
+                    <input type="date" id="taskDate">
+                </div>
+                <button type="submit">+ Agregar Tarea</button>
+            </form>
+        </div>
+
+        <div class="task-summary">
+            <div class="summary-item">
+                <span class="summary-label">Pendientes:</span>
+                <span id="pendingCount" class="summary-count">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Completadas:</span>
+                <span id="completedCount" class="summary-count">0</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-label">Vencidas:</span>
+                <span id="overdueCount" class="summary-count overdue">0</span>
+            </div>
+        </div>
+
+        <div class="task-filters">
+            <button class="filter-btn active" data-filter="all">Todas</button>
+            <button class="filter-btn" data-filter="pending">Pendientes</button>
+            <button class="filter-btn" data-filter="completed">Completadas</button>
+            <button class="filter-btn" data-filter="overdue">Vencidas</button>
+            <button class="filter-btn" data-filter="today">Hoy</button>
+        </div>
+
+        <div class="task-list">
+            <h2>Mis Tareas</h2>
+            <div id="taskContainer">
+                <div class="empty-state">
+                    <p> No tienes tareas aún. ¡Agrega tu primera tarea!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
